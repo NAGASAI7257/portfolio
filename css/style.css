@@ -1,0 +1,514 @@
+/* ==========================================================================
+   Design tokens
+   Palette is a deliberate nod to the VS Code "Dark+" syntax theme —
+   a fitting reference for a portfolio meant to be edited in VS Code
+   and hosted on GitHub. Multi-accent, not a single flat highlight color.
+   ========================================================================== */
+:root {
+  /* backgrounds */
+  --bg-primary: #0b0e14;
+  --bg-panel: #11151c;
+  --bg-tab: #161b22;
+  --bg-tab-active: #1a1f29;
+  --bg-card: #131822;
+
+  /* borders */
+  --border-subtle: #21262d;
+  --border-strong: #30363d;
+
+  /* text */
+  --text-primary: #c9d1d9;
+  --text-secondary: #8b949e;
+  --text-bright: #f0f3f6;
+
+  /* syntax accents */
+  --accent-blue: #569cd6;    /* keywords */
+  --accent-orange: #ce9178;  /* strings */
+  --accent-yellow: #dcdcaa;  /* functions / identifiers */
+  --accent-green: #6a9955;   /* comments */
+  --accent-purple: #c586c0;  /* structural keywords */
+  --accent-red: #f97583;     /* window dot / status */
+
+  /* type */
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  --max-width: 1080px;
+}
+
+/* ==========================================================================
+   Reset & base
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+img { max-width: 100%; display: block; }
+
+::selection {
+  background: var(--accent-blue);
+  color: var(--bg-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ==========================================================================
+   Title bar (mimics a native app window)
+   ========================================================================== */
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--bg-tab);
+  border-bottom: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.titlebar-dots { display: flex; gap: 8px; }
+
+.dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.dot-red { background: #ff5f56; }
+.dot-yellow { background: #ffbd2e; }
+.dot-green { background: #27c93f; }
+
+.titlebar-text {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin: 0 auto;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  flex-direction: column;
+  gap: 4px;
+}
+.menu-toggle span {
+  width: 20px;
+  height: 2px;
+  background: var(--text-primary);
+  display: block;
+}
+
+/* ==========================================================================
+   Tab bar / navigation
+   ========================================================================== */
+.tabbar {
+  display: flex;
+  background: var(--bg-tab);
+  border-bottom: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 41px;
+  z-index: 29;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabbar::-webkit-scrollbar { display: none; }
+
+.tab {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 10px 18px;
+  border-right: 1px solid var(--border-subtle);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.tab-icon { font-size: 8px; color: var(--accent-blue); }
+
+.tab:hover { background: var(--bg-tab-active); color: var(--text-primary); }
+
+.tab.active {
+  background: var(--bg-primary);
+  color: var(--text-bright);
+  border-bottom: 2px solid var(--accent-blue);
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+main { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+
+.section { padding: 88px 0; border-bottom: 1px solid var(--border-subtle); }
+.section:last-of-type { border-bottom: none; }
+
+.section-eyebrow {
+  font-family: var(--font-mono);
+  color: var(--accent-green);
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+
+.section-title {
+  font-family: var(--font-mono);
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 700;
+  color: var(--text-bright);
+  margin: 0 0 32px;
+  letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   Hero / signature editor panel
+   ========================================================================== */
+.hero {
+  padding-top: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  text-align: center;
+}
+
+.editor-panel {
+  width: 100%;
+  max-width: 720px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.6);
+  text-align: left;
+}
+
+.editor-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--bg-tab);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.editor-panel-title {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin-left: 8px;
+}
+
+.editor-body { padding: 24px 20px; min-height: 232px; }
+
+.code-block {
+  font-family: var(--font-mono);
+  font-size: clamp(13px, 1.9vw, 15.5px);
+  line-height: 1.85;
+  color: var(--text-primary);
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.code-block .line-num {
+  display: inline-block;
+  width: 22px;
+  color: #4b5259;
+  user-select: none;
+}
+
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1.1em;
+  background: var(--accent-blue);
+  vertical-align: text-bottom;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+.kw { color: var(--accent-blue); }
+.str { color: var(--accent-orange); }
+.fn { color: var(--accent-yellow); }
+.comment { color: var(--accent-green); }
+.purple { color: var(--accent-purple); }
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 12px 22px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+
+.btn-primary {
+  background: var(--accent-blue);
+  color: #071019;
+}
+.btn-primary:hover { background: #6cb0e6; }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+.btn-secondary:hover { border-color: var(--accent-blue); color: var(--text-bright); }
+
+.btn-icon { font-size: 12px; }
+
+/* ==========================================================================
+   About
+   ========================================================================== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.about-copy { font-size: 16px; color: var(--text-primary); max-width: 60ch; }
+.about-copy strong { color: var(--text-bright); }
+
+.stat-cards { display: grid; gap: 14px; }
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--accent-blue);
+}
+
+.stat-label { font-size: 13px; color: var(--text-secondary); }
+
+/* ==========================================================================
+   Skills — "import" block
+   ========================================================================== */
+.import-block {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 26px 28px;
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  overflow-x: auto;
+}
+
+.import-block p { margin: 0 0 10px; white-space: pre-wrap; }
+.import-block p:last-child { margin-bottom: 0; }
+.import-block .comment { display: inline-block; margin-top: 14px; }
+
+/* ==========================================================================
+   Projects
+   ========================================================================== */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 24px 26px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.project-card:hover { border-color: var(--accent-blue); transform: translateY(-3px); }
+
+.project-signature {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+.project-signature-close { margin-top: 4px; }
+
+.project-title {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  color: var(--text-bright);
+  margin: 0;
+}
+
+.project-desc { font-size: 14.5px; color: var(--text-secondary); margin: 0; }
+
+.project-stack {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+}
+
+.project-stack li {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-purple);
+  background: rgba(197, 134, 192, 0.1);
+  border: 1px solid rgba(197, 134, 192, 0.25);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.project-links {
+  display: flex;
+  gap: 18px;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+}
+
+.project-links a { color: var(--accent-blue); }
+.project-links a:hover { text-decoration: underline; }
+
+/* ==========================================================================
+   Education — commit log
+   ========================================================================== */
+.commit-log {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 4px;
+  position: relative;
+}
+
+.commit {
+  position: relative;
+  padding: 0 0 30px 30px;
+  border-left: 2px solid var(--border-strong);
+}
+.commit:last-child { border-left-color: transparent; padding-bottom: 0; }
+
+.commit-dot {
+  position: absolute;
+  left: -7px;
+  top: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  border: 2px solid var(--bg-primary);
+}
+
+.commit-hash {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--accent-yellow);
+  margin: 0 0 4px;
+}
+
+.commit-msg { font-size: 15px; color: var(--text-primary); margin: 0; }
+
+/* ==========================================================================
+   Contact
+   ========================================================================== */
+.contact-block {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 26px 28px;
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  max-width: 560px;
+}
+
+.contact-block p { margin: 0 0 8px; }
+.contact-block p:last-child { margin-bottom: 0; }
+.contact-row a { color: var(--accent-orange); }
+.contact-row a:hover { text-decoration: underline; }
+
+/* ==========================================================================
+   Status bar (footer)
+   ========================================================================== */
+.statusbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  background: var(--accent-blue);
+  color: #071019;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.statusbar-sep { opacity: 0.5; }
+.statusbar-grow { flex: 1; }
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 760px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .section { padding: 64px 0; }
+  .titlebar-text { display: none; }
+  .menu-toggle { display: flex; }
+
+  .tabbar {
+    display: none;
+    flex-direction: column;
+    position: static;
+    overflow-x: visible;
+  }
+  .tabbar.open { display: flex; }
+  .tab { border-right: none; border-bottom: 1px solid var(--border-subtle); }
+}
+
+@media (max-width: 480px) {
+  main { padding: 0 18px; }
+  .editor-body { padding: 20px 16px; }
+  .contact-block, .import-block { padding: 20px; }
+}

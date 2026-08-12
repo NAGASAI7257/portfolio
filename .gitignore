@@ -1,0 +1,13 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+!.vscode/extensions.json
+
+# Logs
+*.log
+
+# Node (in case you later add tooling)
+node_modules/

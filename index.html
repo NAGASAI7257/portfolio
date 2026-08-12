@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lakkadasu Daneswar Nagasai — Portfolio</title>
+  <meta name="description" content="Portfolio of Lakkadasu Daneswar Nagasai, Computer Science Engineering student and aspiring Software Development Engineer." />
+
+  <!-- Fonts: JetBrains Mono for code/UI, Inter for body copy -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>" />
+</head>
+<body>
+
+  <!-- ===== VS Code style title bar ===== -->
+  <div class="titlebar">
+    <div class="titlebar-dots" aria-hidden="true">
+      <span class="dot dot-red"></span>
+      <span class="dot dot-yellow"></span>
+      <span class="dot dot-green"></span>
+    </div>
+    <span class="titlebar-text">Daneswar Nagasai-portfolio </span>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- ===== Tab bar (acts as nav) ===== -->
+  <nav class="tabbar" id="tabbar">
+    <a href="#hero" class="tab active" data-tab="hero"><span class="tab-icon">◆</span>index.html</a>
+    <a href="#about" class="tab" data-tab="about"><span class="tab-icon">●</span>about.js</a>
+    <a href="#skills" class="tab" data-tab="skills"><span class="tab-icon">●</span>skills.js</a>
+    <a href="#projects" class="tab" data-tab="projects"><span class="tab-icon">●</span>projects.js</a>
+    <a href="#education" class="tab" data-tab="education"><span class="tab-icon">●</span>education.js</a>
+    <a href="#contact" class="tab" data-tab="contact"><span class="tab-icon">●</span>contact.js</a>
+  </nav>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section id="hero" class="section hero">
+      <div class="editor-panel">
+        <div class="editor-panel-header">
+          <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+          <span class="editor-panel-title">developer.js</span>
+        </div>
+        <div class="editor-body">
+          <pre class="code-block" id="typedCode" aria-live="polite"></pre>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">
+          <span class="btn-icon">▶</span> Run Projects
+        </a>
+        <a href="assets/Daneswar_Nagasai_Resume.pdf" class="btn btn-secondary" download>
+          <span class="btn-icon">⭳</span> Download Resume
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="section">
+      <p class="section-eyebrow">// about.js</p>
+      <h2 class="section-title">About</h2>
+
+      <div class="about-grid">
+        <p class="about-copy">
+          I'm a Computer Science Engineering student at BMS Institute of Technology and Management, Bangalore,
+          currently holding a <strong>9.03 CGPA with zero backlogs</strong>. I build full-stack web applications
+          end to end — frontend, REST APIs, and database design — using React.js, Node.js, Express.js, Flask, and MySQL.
+          I'm looking for a Software Development Internship where I can keep shipping real, working software and
+          keep getting better at it.
+        </p>
+
+        <div class="stat-cards">
+          <div class="stat-card">
+            <span class="stat-value">9.03</span>
+            <span class="stat-label">CGPA</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">2</span>
+            <span class="stat-label">Full-stack apps shipped</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">0</span>
+            <span class="stat-label">Backlogs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section id="skills" class="section">
+      <p class="section-eyebrow">// skills.js</p>
+      <h2 class="section-title">Skills</h2>
+
+      <div class="import-block">
+        <p><span class="kw">import</span> { <span class="fn">Java</span>, <span class="fn">JavaScript</span>, <span class="fn">C</span> } <span class="kw">from</span> <span class="str">"languages"</span>;</p>
+        <p><span class="kw">import</span> { <span class="fn">HTML5</span>, <span class="fn">CSS3</span>, <span class="fn">React.js</span> } <span class="kw">from</span> <span class="str">"frontend"</span>;</p>
+        <p><span class="kw">import</span> { <span class="fn">Node.js</span>, <span class="fn">Express.js</span>, <span class="fn">Flask</span> } <span class="kw">from</span> <span class="str">"backend"</span>;</p>
+        <p><span class="kw">import</span> { <span class="fn">MySQL</span> } <span class="kw">from</span> <span class="str">"database"</span>;</p>
+        <p><span class="kw">import</span> { <span class="fn">Git</span>, <span class="fn">GitHub</span>, <span class="fn">VS Code</span>, <span class="fn">Postman</span>, <span class="fn">LeetCode</span> } <span class="kw">from</span> <span class="str">"tools"</span>;</p>
+        <p class="comment">// core CS foundations</p>
+        <p><span class="kw">const</span> <span class="fn">coreSubjects</span> = [<span class="str">"DSA"</span>, <span class="str">"DBMS"</span>, <span class="str">"Operating Systems"</span>, <span class="str">"Computer Networks"</span>, <span class="str">"Cyber Security"</span>];</p>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects" class="section">
+      <p class="section-eyebrow">// projects.js</p>
+      <h2 class="section-title">Projects</h2>
+
+      <div class="project-grid">
+
+        <article class="project-card">
+          <p class="project-signature"><span class="kw">function</span> <span class="fn">CivicAIWithGamification</span>() {</p>
+          <h3 class="project-title">Civic AI with Gamification</h3>
+          <p class="project-desc">
+            An AI-powered civic engagement platform that uses points, rewards, and interactive workflows to
+            get people actually participating — built with a Flask backend and a responsive HTML/CSS/JS frontend.
+          </p>
+          <ul class="project-stack">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Flask</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/NAGASAI7257/civic-ai-with-gamification" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://nagasai7257.github.io/civic-ai-with-gamification" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+          </div>
+          <p class="project-signature project-signature-close">}</p>
+        </article>
+
+        <article class="project-card">
+          <p class="project-signature"><span class="kw">function</span> <span class="fn">WealthTracker</span>() {</p>
+          <h3 class="project-title">Wealth Tracker</h3>
+          <p class="project-desc">
+            A full-stack personal finance app for managing income, expenses, budgets, savings, and investments,
+            with an interactive dashboard and downloadable financial reports, backed by a REST API and MySQL.
+          </p>
+          <ul class="project-stack">
+            <li>React.js</li><li>Node.js</li><li>Express.js</li><li>MySQL</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/NAGASAI7257/wealth-tracker" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://nagasai7257.github.io/wealth-tracker" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+          </div>
+          <p class="project-signature project-signature-close">}</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== EDUCATION ===== -->
+    <section id="education" class="section">
+      <p class="section-eyebrow">// education.js</p>
+      <h2 class="section-title">Education</h2>
+
+      <ol class="commit-log">
+        <li class="commit">
+          <span class="commit-dot"></span>
+          <div class="commit-body">
+            <p class="commit-hash">BMSITM · Bangalore</p>
+            <p class="commit-msg">B.E. in Computer Science Engineering — CGPA 9.03</p>
+          </div>
+        </li>
+        <li class="commit">
+          <span class="commit-dot"></span>
+          <div class="commit-body">
+            <p class="commit-hash">Sasi Junior College · Andhra Pradesh</p>
+            <p class="commit-msg">Intermediate (12th) — 96%</p>
+          </div>
+        </li>
+        <li class="commit">
+          <span class="commit-dot"></span>
+          <div class="commit-body">
+            <p class="commit-hash">Sasi High School · Tadepalligudem, Andhra Pradesh</p>
+            <p class="commit-msg">Secondary School (10th) — 92%</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="section">
+      <p class="section-eyebrow">// contact.js</p>
+      <h2 class="section-title">Contact</h2>
+
+      <div class="contact-block">
+        <p>{</p>
+        <p class="contact-row">&nbsp;&nbsp;<span class="fn">email</span>: <a class="str" href="mailto:nsai5886@gmail.com">"nsai5886@gmail.com"</a>,</p>
+        <p class="contact-row">&nbsp;&nbsp;<span class="fn">phone</span>: <a class="str" href="tel:+916301694137">"+91 63016 94137"</a>,</p>
+        <p class="contact-row">&nbsp;&nbsp;<span class="fn">linkedin</span>: <a class="str" href="https://linkedin.com/in/nagasai7257" target="_blank" rel="noopener noreferrer">"linkedin.com/in/nagasai7257"</a>,</p>
+        <p class="contact-row">&nbsp;&nbsp;<span class="fn">github</span>: <a class="str" href="https://github.com/NAGASAI7257" target="_blank" rel="noopener noreferrer">"github.com/NAGASAI7257"</a>,</p>
+        <p class="contact-row">&nbsp;&nbsp;<span class="fn">languages</span>: [<span class="str">"English"</span>, <span class="str">"Telugu"</span>, <span class="str">"Hindi"</span>],</p>
+        <p class="contact-row">&nbsp;&nbsp;<span class="fn">status</span>: <span class="str">"open to Software Development Internships"</span></p>
+        <p>}</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== VS Code style status bar ===== -->
+  <footer class="statusbar">
+    <span>⎇ main</span>
+    <span class="statusbar-sep">|</span>
+    <span id="statusYear"></span>
+    <span class="statusbar-grow"></span>
+    <span>UTF-8</span>
+    <span class="statusbar-sep">|</span>
+    <span>LF</span>
+    <span class="statusbar-sep">|</span>
+    <span>Built with HTML, CSS &amp; JS</span>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
